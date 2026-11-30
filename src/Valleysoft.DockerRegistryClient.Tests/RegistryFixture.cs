@@ -42,7 +42,7 @@ public sealed class RegistryFixture : IAsyncLifetime
             .WithEnvironment("REGISTRY_AUTH", "htpasswd")
             .WithEnvironment("REGISTRY_AUTH_HTPASSWD_REALM", "Registry Tests")
             .WithEnvironment("REGISTRY_AUTH_HTPASSWD_PATH", "/auth/htpasswd/htpasswd")
-            .WithResourceMapping(passwordFile, "/auth/htpasswd")
+            .WithResourceMapping(new FileInfo(passwordFile), new DirectoryInfo("/auth/htpasswd"))
             .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("listening on"))
             .Build();
 
